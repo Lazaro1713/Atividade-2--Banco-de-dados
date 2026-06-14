@@ -1,0 +1,151 @@
+####EX26
+SELECT City, COUNT(CustomerID) AS TotalClientes
+FROM Customers
+GROUP BY City
+HAVING COUNT(CustomerID) > 3;
+
+####EX27
+SELECT SupplierID, COUNT(ProductID) AS TotalProdutos
+FROM Products
+GROUP BY SupplierID
+HAVING COUNT(ProductID) < 5;
+
+####EX28
+SELECT COUNT(*) AS QtdeCategorias, TotalProdutos
+FROM (
+    SELECT CategoryID, COUNT(ProductID) AS TotalProdutos
+    FROM Products
+    GROUP BY CategoryID
+) AS Contagem
+GROUP BY TotalProdutos
+HAVING COUNT(*) > 1;
+
+####EX29
+SELECT YEAR(BirthDate) AS AnoNascimento, COUNT(EmployeeID) AS TotalFuncionarios
+FROM Employees
+GROUP BY YEAR(BirthDate)
+HAVING COUNT(EmployeeID) > 1;
+
+####EX30
+SELECT C.Country, COUNT(DISTINCT O.ShipperID) AS TotalShippers
+FROM Orders O
+JOIN Customers C ON O.CustomerID = C.CustomerID
+GROUP BY C.Country
+HAVING COUNT(DISTINCT O.ShipperID) > 1;
+
+####EX31
+SELECT *
+FROM Customers
+ORDER BY CustomerID
+LIMIT 10;
+
+####EX32
+SELECT *
+FROM Products
+WHERE Price > 50;
+
+####EX33
+SELECT * FROM Categories;
+
+####EX34
+SELECT LastName, FirstName
+FROM Employees;
+
+####EX35
+SELECT *
+FROM Orders
+ORDER BY OrderDate DESC
+LIMIT 20;
+
+####EX36
+SELECT *
+FROM Suppliers
+WHERE City = 'London';
+
+####EX37
+SELECT ShipperName, Phone
+FROM Shippers;
+
+####EX38
+SELECT *
+FROM OrderDetails
+WHERE Quantity > 50;
+
+####EX39
+SELECT CustomerName, ContactName
+FROM Customers;
+
+####EX40
+SELECT *
+FROM Products
+WHERE Price = 0 OR Price IS NULL;
+
+####EX41
+SELECT CONCAT('Categoria No ', CategoryID) AS Categoria,
+COUNT(ProductID) AS TotalProdutos
+FROM Products
+GROUP BY CategoryID
+HAVING COUNT(ProductID) > 5
+LIMIT 3;
+
+####EX42
+SELECT OrderID, SUM(Quantity) AS TotalItens
+FROM OrderDetails
+GROUP BY OrderID;
+
+####EX43
+SELECT CONCAT(FirstName, ' ', LastName) AS NomeCompleto, BirthDate
+FROM Employees
+ORDER BY BirthDate ASC
+LIMIT 5;
+
+####EX44
+SELECT City, COUNT(CustomerID) AS TotalClientes
+FROM Customers
+GROUP BY City
+HAVING COUNT(CustomerID) > 2
+LIMIT 5;
+
+####EX45
+SELECT 
+CONCAT('Produto: ', ProductName, ' IVA: ', Price * 0.23) AS InfoProduto
+FROM Products
+LIMIT 15;
+
+####EX46
+SELECT ProductID, AVG(Quantity) AS MediaQuantidade
+FROM OrderDetails
+GROUP BY ProductID
+HAVING AVG(Quantity) > 20;
+
+####EX47
+CREATE TABLE ContactosFornecedores AS
+SELECT 
+CONCAT(SupplierName, ' - ', ContactName) AS InfoFornecedor
+FROM Suppliers
+LIMIT 10;
+
+####EX48
+SELECT EmployeeID, COUNT(OrderID) AS TotalEncomendas
+FROM Orders
+GROUP BY EmployeeID
+HAVING COUNT(OrderID) * 2 > 50;
+
+####EX49
+SELECT TOP 2
+ShipperID, COUNT(OrderID) AS TotalEncomendas
+INTO ResumoTransportes
+FROM Orders
+GROUP BY ShipperID
+ORDER BY TotalEncomendas DESC;
+
+####EX50
+SELECT TOP 3
+CONCAT(e.FirstName, ' ', e.LastName) AS NomeCompleto,
+COUNT(o.OrderID) AS TotalEncomendas
+INTO RelatorioFinal
+FROM Employees e
+JOIN Orders o ON e.EmployeeID = o.EmployeeID
+GROUP BY e.EmployeeID, e.FirstName, e.LastName
+HAVING COUNT(o.OrderID) > 5
+ORDER BY TotalEncomendas DESC;
